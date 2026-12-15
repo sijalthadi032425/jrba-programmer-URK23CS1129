@@ -76,3 +76,56 @@ def test_invoice_total_includes_all_lines():
         "gst": 0,
         "total": 0,
     }
+
+
+# AI-assisted (Google Antigravity), checked by me
+def test_billing_parse_invalid_and_add_line_appends_to_given_list():
+    with pytest.raises(ValueError):
+        billing.parse_amount("Rs abc")
+
+    existing = billing.add_line("Parcel VPS1001", 100)
+    updated = billing.add_line("Parcel VPS1002", 90, lines=existing)
+    assert len(updated) == 2
+    assert updated is existing
+
+
+def test_algorithms_shortest_route_unknown_end_and_top_k_single():
+    graph = algorithms.build_graph([("Tiruchirappalli", "Dindigul", 100)])
+    assert algorithms.shortest_route(graph, "Tiruchirappalli", "Tiruchirappalli") == (
+        0,
+        ["Tiruchirappalli"],
+    )
+    with pytest.raises(ValueError, match="Unknown town: Salem"):
+        algorithms.shortest_route(graph, "Tiruchirappalli", "Salem")
+    assert algorithms.top_k_heaviest([("VPS1002", 5), ("VPS1001", 5)], 1) == ["VPS1001"]
+
+
+def test_models_fragile_and_delivered_return_error():
+    parcel = models.make_parcel("VPS1010", "Kaveri Textiles", "Karur", 1.2, "fragile")
+    assert parcel.charge() == 105
+    parcel.advance()
+    parcel.advance()
+    parcel.advance()
+    with pytest.raises(models.InvalidStatusError):
+        parcel.mark_returned()
+
+
+def test_vps_export_subset_with_tmp_path(tmp_path, capsys):
+    csv_file = tmp_path / "mini.csv"
+    csv_file.write_text(
+        "parcel_id,sender,destination,weight_kg,service\n"
+        "VPS2001,Alpha Traders,Madurai,2,standard\n"
+        "VPS2002,Beta Books,Karur,bad,express\n",
+        encoding="utf-8",
+    )
+    out_file = tmp_path / "out" / "mini.json"
+    assert vps.main(["export", str(csv_file), str(out_file)]) == 0
+    assert "Wrote" in capsys.readouterr().out
+    assert out_file.exists()
+
+
+def test_vps_route_missing_town_error_to_stderr(capsys):
+    code = vps.main(["route", "Trichy", "Madurai"])
+    captured = capsys.readouterr()
+    assert code == 1
+    assert "Error: Unknown town: Trichy" in captured.err
