@@ -1,0 +1,100 @@
+<mxfile host="app.diagrams.net" modified="2026-12-15T09:38:00.000Z" agent="Google Antigravity" version="24.7.17">
+  <diagram id="vps-models-class-diagram" name="VPS Class Diagram">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Hub Class -->
+        <mxCell id="hub" value="Hub" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="290" height="236" as="geometry" />
+        </mxCell>
+        <mxCell id="hub-attrs" value="+ name: str&#xa;- _parcels: dict[str, Parcel]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="hub">
+          <mxGeometry y="28" width="290" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="hub-line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#6c8ebf;" vertex="1" parent="hub">
+          <mxGeometry y="74" width="290" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="hub-methods" value="+ add(parcel: Parcel) -> None&#xa;+ find(parcel_id: str) -> Parcel | None&#xa;+ parcels_for(destination: str) -> list[Parcel]&#xa;+ count_by_status() -> dict[str, int]&#xa;+ total_revenue() -> int | float&#xa;+ __len__() -> int&#xa;+ __iter__() -> Iterator[Parcel]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="hub">
+          <mxGeometry y="82" width="290" height="154" as="geometry" />
+        </mxCell>
+
+        <!-- Parcel Base Class -->
+        <mxCell id="parcel" value="Parcel" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="450" y="40" width="320" height="276" as="geometry" />
+        </mxCell>
+        <mxCell id="parcel-attrs" value="+ service: str = &quot;parcel&quot;&#xa;+ parcel_id: str&#xa;+ sender: str&#xa;+ destination: str&#xa;+ weight_kg: int | float&#xa;+ status: str = &quot;BOOKED&quot;&#xa;+ history: list[str]" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="parcel">
+          <mxGeometry y="28" width="320" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="parcel-line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#d6b656;" vertex="1" parent="parcel">
+          <mxGeometry y="150" width="320" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="parcel-methods" value="+ billable_kg() -> int&#xa;+ charge() -> int&#xa;+ advance() -> str&#xa;+ mark_returned() -> str&#xa;+ to_dict() -> dict&#xa;+ __repr__() -> str" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="parcel">
+          <mxGeometry y="158" width="320" height="118" as="geometry" />
+        </mxCell>
+
+        <!-- StandardParcel Class -->
+        <mxCell id="standard" value="StandardParcel" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="300" y="390" width="260" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="standard-attrs" value="+ service: str = &quot;standard&quot;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="standard">
+          <mxGeometry y="28" width="260" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="standard-line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#82b366;" vertex="1" parent="standard">
+          <mxGeometry y="56" width="260" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="standard-methods" value="+ charge() -> int (40 + 20 * billable_kg)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="standard">
+          <mxGeometry y="64" width="260" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- ExpressParcel Class -->
+        <mxCell id="express" value="ExpressParcel" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="660" y="390" width="260" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="express-attrs" value="+ service: str = &quot;express&quot;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="express">
+          <mxGeometry y="28" width="260" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="express-line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#82b366;" vertex="1" parent="express">
+          <mxGeometry y="56" width="260" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="express-methods" value="+ charge() -> int (60 + 30 * billable_kg)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="express">
+          <mxGeometry y="64" width="260" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- FragileParcel Class -->
+        <mxCell id="fragile" value="FragileParcel" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="300" y="560" width="260" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="fragile-attrs" value="+ service: str = &quot;fragile&quot;" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="fragile">
+          <mxGeometry y="28" width="260" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="fragile-line" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#9673a6;" vertex="1" parent="fragile">
+          <mxGeometry y="56" width="260" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="fragile-methods" value="+ charge() -> int (super().charge() + 25)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="fragile">
+          <mxGeometry y="64" width="260" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- Aggregation: Hub -> Parcel -->
+        <mxCell id="edge-hub-parcel" value="stores 0..* by parcel_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endFill=0;endSize=10;strokeWidth=1.5;" edge="1" parent="1" source="hub" target="parcel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Inheritance: StandardParcel -> Parcel -->
+        <mxCell id="edge-std-parcel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;endSize=14;strokeWidth=1.5;" edge="1" parent="1" source="standard" target="parcel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Inheritance: ExpressParcel -> Parcel -->
+        <mxCell id="edge-exp-parcel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;endSize=14;strokeWidth=1.5;" edge="1" parent="1" source="express" target="parcel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Inheritance: FragileParcel -> StandardParcel -->
+        <mxCell id="edge-frag-std" value="inherits standard charge" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;endSize=14;strokeWidth=1.5;" edge="1" parent="1" source="fragile" target="standard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
